@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursed Gear Arsenal: Soul Reaper</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="scanlines"></div>
+
+<header class="system-header">
+<div class="logo-section">
+<div class="logo-icon"></div>
+<div class="logo-text">CURSED GEAR <span>ARSENAL</span></div>
+</div>
+<div class="system-stats">
+<div class="stat-item"><div class="stat-label">Total Arsenal</div><div class="stat-value" id="stat-total">0</div></div>
+<div class="stat-item"><div class="stat-label">Watching</div><div class="stat-value crimson" id="stat-watching">0</div></div>
+<div class="stat-item"><div class="stat-label">Completed</div><div class="stat-value" id="stat-completed">0</div></div>
+<div class="stat-item"><div class="stat-label">S-Tier</div><div class="stat-value amber" id="stat-stier">0</div></div>
+</div>
+<button class="add-btn" onclick="openAddModal()">+ SUMMON GEAR</button>
+</header>
+
+<main class="main-content">
+<section class="hero-section">
+<h1 class="hero-title">SOUL REAPER</h1>
+<p class="hero-subtitle">CURSED GEAR ACTIVATION PROTOCOL</p>
+<div class="hero-line"></div>
+</section>
+
+<div class="filter-tabs">
+<div class="filter-tab active" data-filter="all" onclick="filterAnime('all')">ALL GEAR</div>
+<div class="filter-tab" data-filter="watching" onclick="filterAnime('watching')">ACTIVATED</div>
+<div class="filter-tab" data-filter="completed" onclick="filterAnime('completed')">CONQUERED</div>
+<div class="filter-tab" data-filter="planned" onclick="filterAnime('planned')">DORMANT</div>
+<div class="filter-tab" data-filter="onhold" onclick="filterAnime('onhold')">STASIS</div>
+</div>
+
+<div class="anime-grid" id="anime-grid"></div>
+</main>
+
+<div class="modal-overlay" id="add-modal">
+<div class="modal">
+<div class="modal-header">
+<h2 class="modal-title">SUMMON NEW GEAR</h2>
+<button class="modal-close" onclick="closeAddModal()">&times;</button>
+</div>
+<div class="modal-body">
+<form id="add-form">
+<div class="form-group">
+<label class="form-label">Gear Name (Anime Title)</label>
+<input type="text" class="form-input" id="anime-title" placeholder="Enter the name of your new gear..." required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Activation Status</label>
+<select class="form-select" id="anime-status">
+<option value="watching">ACTIVATED (Watching)</option>
+<option value="completed">CONQUERED (Completed)</option>
+<option value="planned">DORMANT (Plan to Watch)</option>
+<option value="onhold">STASIS (On Hold)</option>
+<option value="dropped">BROKEN (Dropped)</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Total Episodes</label>
+<input type="number" class="form-input" id="anime-total-eps" placeholder="24" min="1">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Episodes Watched</label>
+<input type="number" class="form-input" id="anime-watched-eps" placeholder="0" min="0">
+</div>
+<div class="form-group">
+<label class="form-label">Rewatch Count</label>
+<input type="number" class="form-input" id="anime-rewatch" placeholder="0" min="0">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Start Date</label>
+<input type="date" class="form-input" id="anime-start">
+</div>
+<div class="form-group">
+<label class="form-label">Finish Date</label>
+<input type="date" class="form-input" id="anime-finish">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Power Tier</label>
+<div class="tier-selector">
+<div class="tier-option" data-tier="S" onclick="selectTier(this)">S</div>
+<div class="tier-option" data-tier="A" onclick="selectTier(this)">A</div>
+<div class="tier-option" data-tier="B" onclick="selectTier(this)">B</div>
+<div class="tier-option" data-tier="C" onclick="selectTier(this)">C</div>
+<div class="tier-option" data-tier="D" onclick="selectTier(this)">D</div>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Favorite Character</label>
+<input type="text" class="form-input" id="anime-fav-char" placeholder="Who's your favorite warrior?">
+</div>
+<div class="form-group">
+<label class="form-label">Battle Notes</label>
+<textarea class="form-textarea" id="anime-notes" placeholder="Record your thoughts, theories, favorite moments..."></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn-cancel" onclick="closeAddModal()">CANCEL</button>
+<button class="btn-submit" onclick="submitAnime()">ACTIVATE GEAR</button>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay detail-modal" id="detail-modal">
+<div class="modal">
+<div class="modal-header">
+<h2 class="modal-title">GEAR INTEL</h2>
+<button class="modal-close" onclick="closeDetailModal()">&times;</button>
+</div>
+<div id="detail-content"></div>
+</div>
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
